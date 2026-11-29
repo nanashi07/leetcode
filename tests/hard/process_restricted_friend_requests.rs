@@ -24,7 +24,7 @@ impl Solution {
             let a = find(&mut parent, req[0] as usize);
             let b = find(&mut parent, req[1] as usize);
             if a == b {
-                allowed.push(false);
+                allowed.push(true);
                 continue;
             }
             let blocked = restrictions.iter().any(|r| {
