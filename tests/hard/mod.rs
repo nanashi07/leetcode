@@ -84,6 +84,8 @@ mod design_movie_rental_system;
 mod delete_duplicate_folders_in_system;
 // 1970. Last Day Where You Can Still Cross
 mod last_day_where_you_can_still_cross;
+// 2076. Process Restricted Friend Requests
+mod process_restricted_friend_requests;
 // 2092. Find All People With Secret
 mod find_all_people_with_secret;
 // 2106. Maximum Fruits Harvested After at Most K Steps
