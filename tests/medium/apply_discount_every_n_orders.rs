@@ -1,7 +1,15 @@
 // 1357. Apply Discount Every n Orders
 // https://leetcode.com/problems/apply-discount-every-n-orders/
 
-struct Cashier {}
+use std::cell::Cell;
+use std::collections::HashMap;
+
+struct Cashier {
+    n: i32,
+    discount: i32,
+    prices: HashMap<i32, i32>,
+    customer: Cell<i32>,
+}
 
 /**
  * `&self` means the method takes an immutable reference.
@@ -9,11 +17,26 @@ struct Cashier {}
  */
 impl Cashier {
     fn new(n: i32, discount: i32, products: Vec<i32>, prices: Vec<i32>) -> Self {
-        todo!()
+        let prices: HashMap<i32, i32> = products.into_iter().zip(prices).collect();
+        Cashier {
+            n,
+            discount,
+            prices,
+            customer: Cell::new(0),
+        }
     }
 
     fn get_bill(&self, product: Vec<i32>, amount: Vec<i32>) -> f64 {
-        todo!()
+        let mut bill = 0.0;
+        for (p, a) in product.iter().zip(&amount) {
+            bill += self.prices.get(p).copied().unwrap_or_default() as f64 * f64::from(*a);
+        }
+        let customer = self.customer.get() + 1;
+        self.customer.set(customer);
+        if customer % self.n == 0 {
+            bill *= f64::from(100 - self.discount) / 100.0;
+        }
+        bill
     }
 }
 
