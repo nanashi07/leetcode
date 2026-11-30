@@ -146,6 +146,8 @@ pub mod angle_between_hands_of_a_clock;
 mod product_of_the_last_k_numbers;
 // 1353. Maximum Number of Events That Can Be Attended
 mod maximum_number_of_events_that_can_be_attended;
+// 1357. Apply Discount Every n Orders
+mod apply_discount_every_n_orders;
 // 1358. Number of Substrings Containing All Three Characters
 pub mod number_of_substrings_containing_all_three_characters;
 // 1382. Balance a Binary Search Tree
