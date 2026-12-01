@@ -120,6 +120,8 @@ pub mod stone_game_ii;
 mod maximum_level_sum_of_a_binary_tree;
 // 1190. Reverse Substrings Between Each Pair of Parentheses
 pub mod reverse_substrings_between_each_pair_of_parentheses;
+// 1201. Ugly Number III
+mod ugly_number_iii;
 // 1233. Remove Sub-Folders from the Filesystem
 mod remove_sub_folders_from_the_filesystem;
 // 1254. Number of Closed Islands
