@@ -220,6 +220,7 @@ This repository contains LeetCode problem solutions implemented in Rust.
 - [1161. Maximum Level Sum of a Binary Tree](https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/)
 - [1190. Reverse Substrings Between Each Pair of Parentheses](https://leetcode.com/problems/reverse-substrings-between-each-pair-of-parentheses/)
 - [1201. Ugly Number III](https://leetcode.com/problems/ugly-number-iii/)
+- [1202. Smallest String With Swaps](https://leetcode.com/problems/smallest-string-with-swaps/)
 - [1233. Remove Sub-Folders from the Filesystem](https://leetcode.com/problems/remove-sub-folders-from-the-filesystem/)
 - [1254. Number of Closed Islands](https://leetcode.com/problems/number-of-closed-islands/)
 - [1262. Greatest Sum Divisible by Three](https://leetcode.com/problems/greatest-sum-divisible-by-three/)
