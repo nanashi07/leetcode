@@ -1,11 +1,58 @@
 // 1202. Smallest String With Swaps
 // https://leetcode.com/problems/smallest-string-with-swaps/
 
+use std::collections::HashMap;
+
 struct Solution;
 
 impl Solution {
     pub fn smallest_string_with_swaps(s: String, pairs: Vec<Vec<i32>>) -> String {
-        todo!()
+        fn find(parent: &mut [usize], mut x: usize) -> usize {
+            while parent[x] != x {
+                parent[x] = parent[parent[x]];
+                x = parent[x];
+            }
+            x
+        }
+
+        let n = s.len();
+        let mut parent: Vec<usize> = (0..n).collect();
+        let mut rank: Vec<u32> = vec![0; n];
+
+        for p in &pairs {
+            let a = find(&mut parent, p[0] as usize);
+            let b = find(&mut parent, p[1] as usize);
+            if a == b {
+                continue;
+            }
+            match (rank[a], rank[b]) {
+                (ra, rb) if ra > rb => parent[b] = a,
+                (ra, rb) if ra < rb => parent[a] = b,
+                _ => {
+                    parent[a] = b;
+                    rank[b] += 1;
+                }
+            }
+        }
+
+        let bytes = s.into_bytes();
+        let mut groups: HashMap<usize, Vec<(usize, u8)>> = HashMap::new();
+        for (i, c) in bytes.iter().enumerate() {
+            let root = find(&mut parent, i);
+            groups.entry(root).or_default().push((i, *c));
+        }
+
+        let mut result = vec![0u8; n];
+        for group in groups.values_mut() {
+            group.sort_unstable();
+            let mut chars: Vec<u8> = group.iter().map(|&(_, c)| c).collect();
+            chars.sort_unstable();
+            for ((idx, _), c) in group.iter().zip(chars) {
+                result[*idx] = c;
+            }
+        }
+
+        String::from_utf8(result).unwrap()
     }
 }
 
