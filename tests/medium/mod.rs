@@ -122,6 +122,8 @@ mod maximum_level_sum_of_a_binary_tree;
 pub mod reverse_substrings_between_each_pair_of_parentheses;
 // 1201. Ugly Number III
 mod ugly_number_iii;
+// 1202. Smallest String With Swaps
+mod smallest_string_with_swaps;
 // 1233. Remove Sub-Folders from the Filesystem
 mod remove_sub_folders_from_the_filesystem;
 // 1254. Number of Closed Islands
