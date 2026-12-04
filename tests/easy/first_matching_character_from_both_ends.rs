@@ -5,7 +5,16 @@ struct Solution;
 
 impl Solution {
     pub fn first_matching_index(s: String) -> i32 {
-        todo!()
+        let bytes = s.as_bytes();
+        let last = bytes.len().saturating_sub(1);
+
+        for left in 0..=last / 2 {
+            if bytes[left] == bytes[last - left] {
+                return left as i32;
+            }
+        }
+
+        -1
     }
 }
 
