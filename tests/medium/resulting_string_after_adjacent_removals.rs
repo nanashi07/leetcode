@@ -4,8 +4,26 @@
 struct Solution;
 
 impl Solution {
+    // Stack simulation: repeatedly deleting the leftmost removable pair is equivalent to
+    // scanning left to right and cancelling each character against the current stack top,
+    // because any pair still living inside the reduced prefix has a smaller index than a
+    // pair formed with the incoming character.
     pub fn resulting_string(s: String) -> String {
-        todo!()
+        let mut stack: Vec<u8> = Vec::with_capacity(s.len());
+
+        for c in s.into_bytes() {
+            if let Some(&top) = stack.last() {
+                // Adjacent letters in the alphabet, with 'a' and 'z' treated as neighbours.
+                let diff = top.max(c) - top.min(c);
+                if diff == 1 || diff == 25 {
+                    stack.pop();
+                    continue;
+                }
+            }
+            stack.push(c);
+        }
+
+        String::from_utf8(stack).unwrap_or_default()
     }
 }
 
