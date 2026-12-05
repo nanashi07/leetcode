@@ -474,6 +474,8 @@ pub mod equal_sum_grid_partition_i;
 mod minimum_swaps_to_sort_by_digit_sum;
 // 3558. Number of Ways to Assign Edge Weights I
 pub mod number_of_ways_to_assign_edge_weights_i;
+// 3561. Resulting String After Adjacent Removals
+mod resulting_string_after_adjacent_removals;
 // 3567. Minimum Absolute Difference in Sliding Submatrix
 pub mod minimum_absolute_difference_in_sliding_submatrix;
 // 3568. Minimum Moves to Clean the Classroom
