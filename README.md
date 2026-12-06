@@ -492,6 +492,7 @@ This repository contains LeetCode problem solutions implemented in Rust.
 - [1970. Last Day Where You Can Still Cross](https://leetcode.com/problems/last-day-where-you-can-still-cross/)
 - [2076. Process Restricted Friend Requests](https://leetcode.com/problems/process-restricted-friend-requests/)
 - [2092. Find All People With Secret](https://leetcode.com/problems/find-all-people-with-secret/)
+- [2097. Valid Arrangement of Pairs](https://leetcode.com/problems/valid-arrangement-of-pairs/)
 - [2106. Maximum Fruits Harvested After at Most K Steps](https://leetcode.com/problems/maximum-fruits-harvested-after-at-most-k-steps/)
 - [2141. Maximum Running Time of N Computers](https://leetcode.com/problems/maximum-running-time-of-n-computers/)
 - [2147. Number of Ways to Divide a Long Corridor](https://leetcode.com/problems/number-of-ways-to-divide-a-long-corridor/)
