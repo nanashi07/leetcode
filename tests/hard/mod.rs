@@ -90,6 +90,8 @@ mod last_day_where_you_can_still_cross;
 mod process_restricted_friend_requests;
 // 2092. Find All People With Secret
 mod find_all_people_with_secret;
+// 2097. Valid Arrangement of Pairs
+mod valid_arrangement_of_pairs;
 // 2106. Maximum Fruits Harvested After at Most K Steps
 mod maximum_fruits_harvested_after_at_most_k_steps;
 // 2141. Maximum Running Time of N Computers
