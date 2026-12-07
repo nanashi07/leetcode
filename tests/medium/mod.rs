@@ -274,6 +274,8 @@ pub mod find_the_minimum_and_maximum_number_of_nodes_between_critical_points;
 pub mod walking_robot_simulation_ii;
 // 2075. Decode the Slanted Ciphertext
 pub mod decode_the_slanted_ciphertext;
+// 2086. Minimum Number of Food Buckets to Feed the Hamsters
+mod minimum_number_of_food_buckets_to_feed_the_hamsters;
 // 2091. Removing Minimum and Maximum From Array
 pub mod removing_minimum_and_maximum_from_array;
 // 2095. Delete the Middle Node of a Linked List
