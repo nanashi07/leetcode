@@ -5,7 +5,35 @@ struct Solution;
 
 impl Solution {
     pub fn minimum_buckets(hamsters: String) -> i32 {
-        todo!()
+        let barn = hamsters.as_bytes();
+        let n = barn.len();
+
+        let mut buckets = 0;
+        let mut last_bucket: Option<usize> = None;
+
+        for i in 0..n {
+            if barn[i] != b'H' {
+                continue;
+            }
+
+            // Already fed by a bucket placed on the previous stall.
+            if matches!(last_bucket, Some(pos) if pos + 1 == i) {
+                continue;
+            }
+
+            // Prefer putting the bucket on the right so it can feed more hamsters.
+            if i + 1 < n && barn[i + 1] == b'.' {
+                last_bucket = Some(i + 1);
+                buckets += 1;
+            } else if i > 0 && barn[i - 1] == b'.' {
+                last_bucket = Some(i - 1);
+                buckets += 1;
+            } else {
+                return -1;
+            }
+        }
+
+        buckets
     }
 }
 
