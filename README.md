@@ -308,6 +308,7 @@ This repository contains LeetCode problem solutions implemented in Rust.
 - [2196. Create Binary Tree From Descriptions](https://leetcode.com/problems/create-binary-tree-from-descriptions/)
 - [2211. Count Collisions on a Road](https://leetcode.com/problems/count-collisions-on-a-road/)
 - [2221. Find Triangular Sum of an Array](https://leetcode.com/problems/find-triangular-sum-of-an-array/)
+- [2256. Minimum Average Difference](https://leetcode.com/problems/minimum-average-difference/)
 - [2257. Count Unguarded Cells in the Grid](https://leetcode.com/problems/count-unguarded-cells-in-the-grid/)
 - [2265. Count Nodes Equal to Average of Subtree](https://leetcode.com/problems/count-nodes-equal-to-average-of-subtree/)
 - [2300. Successful Pairs of Spells and Potions](https://leetcode.com/problems/successful-pairs-of-spells-and-potions/)
