@@ -296,6 +296,8 @@ pub mod create_binary_tree_from_descriptions;
 mod count_collisions_on_a_road;
 // 2221. Find Triangular Sum of an Array
 mod find_triangular_sum_of_an_array;
+// 2256. Minimum Average Difference
+mod minimum_average_difference;
 // 2257. Count Unguarded Cells in the Grid
 mod count_unguarded_cells_in_the_grid;
 // 2265. Count Nodes Equal to Average of Subtree
