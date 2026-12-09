@@ -106,6 +106,8 @@ mod replace_non_coprime_numbers_in_array;
 pub mod longest_substring_of_one_repeating_character;
 // 2267. Check if There Is a Valid Parentheses String Path
 pub mod check_if_there_is_a_valid_parentheses_string_path;
+// 2301. Match Substring After Replacement
+pub mod match_substring_after_replacement;
 // 2322. Minimum Score After Removals on a Tree
 mod minimum_score_after_removals_on_a_tree;
 // 2402. Meeting Rooms III
