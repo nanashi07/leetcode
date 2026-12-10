@@ -311,6 +311,7 @@ This repository contains LeetCode problem solutions implemented in Rust.
 - [2256. Minimum Average Difference](https://leetcode.com/problems/minimum-average-difference/)
 - [2257. Count Unguarded Cells in the Grid](https://leetcode.com/problems/count-unguarded-cells-in-the-grid/)
 - [2265. Count Nodes Equal to Average of Subtree](https://leetcode.com/problems/count-nodes-equal-to-average-of-subtree/)
+- [2295. Replace Elements in an Array](https://leetcode.com/problems/replace-elements-in-an-array/)
 - [2300. Successful Pairs of Spells and Potions](https://leetcode.com/problems/successful-pairs-of-spells-and-potions/)
 - [2327. Number of People Aware of a Secret](https://leetcode.com/problems/number-of-people-aware-of-a-secret/)
 - [2333. Minimum Sum of Squared Difference](https://leetcode.com/problems/minimum-sum-of-squared-difference/)
