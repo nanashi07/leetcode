@@ -446,6 +446,7 @@ This repository contains LeetCode problem solutions implemented in Rust.
 - [3946. Maximum Number of Items From Sale I](https://leetcode.com/problems/maximum-number-of-items-from-sale-i/)
 - [3947. Maximum Number of Items From Sale II](https://leetcode.com/problems/maximum-number-of-items-from-sale-ii/)
 - [3970. Shortest Path With At Most K Consecutive Identical Characters](https://leetcode.com/problems/shortest-path-with-at-most-k-consecutive-identical-characters/)
+- [3983. Subsequence After One Replacement](https://leetcode.com/problems/subsequence-after-one-replacement/)
 
 ### Hard Problems
 
