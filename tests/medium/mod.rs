@@ -538,6 +538,8 @@ mod lexicographically_smallest_permutation_greater_than_target;
 mod maximize_sum_of_squares_of_digits;
 // 3727. Maximum Alternating Sum of Squares
 mod maximum_alternating_sum_of_squares;
+// 3732. Maximum Product of Three Elements After One Replacement
+mod maximum_product_of_three_elements_after_one_replacement;
 // 3737. Count Subarrays With Majority Element I
 mod count_subarrays_with_majority_element_i;
 // 3741. Minimum Distance Between Three Equal Elements II
