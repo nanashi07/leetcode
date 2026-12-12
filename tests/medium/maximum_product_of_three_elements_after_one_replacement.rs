@@ -5,7 +5,19 @@ struct Solution;
 
 impl Solution {
     pub fn max_product(nums: Vec<i32>) -> i64 {
-        todo!()
+        const LIMIT: i64 = 100_000;
+        let mut first: i64 = 0;
+        let mut second: i64 = 0;
+        for x in nums {
+            let a = i64::from(x).abs();
+            if a > first {
+                second = first;
+                first = a;
+            } else if a > second {
+                second = a;
+            }
+        }
+        first * second * LIMIT
     }
 }
 
