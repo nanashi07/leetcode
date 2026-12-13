@@ -122,6 +122,8 @@ mod check_if_array_is_sorted_and_rotated;
 mod minimum_changes_to_make_alternating_binary_string;
 // 1784. Check if Binary String Has at Most One Segment of Ones
 mod check_if_binary_string_has_at_most_one_segment_of_ones;
+// 1844. Replace All Digits with Characters
+mod replace_all_digits_with_characters;
 // 1848. Minimum Distance to the Target Element
 mod minimum_distance_to_the_target_element;
 // 1886. Determine Whether Matrix Can Be Obtained By Rotation
