@@ -5,7 +5,14 @@ struct Solution;
 
 impl Solution {
     pub fn replace_digits(s: String) -> String {
-        todo!()
+        let mut bytes = s.into_bytes();
+        for i in 1..bytes.len() {
+            if bytes[i].is_ascii_digit() {
+                let d = bytes[i] - b'0';
+                bytes[i] = (bytes[i - 1] - b'a' + d) % 26 + b'a';
+            }
+        }
+        bytes.into_iter().map(char::from).collect()
     }
 }
 
