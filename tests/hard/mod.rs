@@ -88,6 +88,8 @@ mod delete_duplicate_folders_in_system;
 mod last_day_where_you_can_still_cross;
 // 2076. Process Restricted Friend Requests
 mod process_restricted_friend_requests;
+// 2088. Count Fertile Pyramids in a Land
+mod count_fertile_pyramids_in_a_land;
 // 2092. Find All People With Secret
 mod find_all_people_with_secret;
 // 2097. Valid Arrangement of Pairs
