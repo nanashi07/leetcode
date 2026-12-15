@@ -256,6 +256,8 @@ mod unique_length_3_palindromic_subsequences;
 mod maximum_matrix_sum;
 // 1980. Find Unique Binary String
 mod find_unique_binary_string;
+// 1992. Find All Groups of Farmland
+mod find_all_groups_of_farmland;
 // 2029. Stone Game IX
 mod stone_game_ix;
 // 2033. Minimum Operations to Make a Uni-Value Grid
