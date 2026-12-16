@@ -544,6 +544,8 @@ mod maximum_alternating_sum_of_squares;
 mod maximum_product_of_three_elements_after_one_replacement;
 // 3737. Count Subarrays With Majority Element I
 mod count_subarrays_with_majority_element_i;
+// 3738. Longest Non-Decreasing Subarray After Replacing at Most One Element
+mod longest_non_decreasing_subarray_after_replacing_at_most_one_element;
 // 3741. Minimum Distance Between Three Equal Elements II
 mod minimum_distance_between_three_equal_elements_ii;
 // 3742. Maximum Path Score in a Grid
