@@ -1,11 +1,80 @@
 // 3872. Longest Arithmetic Sequence After Changing At Most One Element
 // https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/
 
+use std::collections::HashMap;
+
 struct Solution;
 
 impl Solution {
     pub fn longest_arithmetic(nums: Vec<i32>) -> i32 {
-        todo!()
+        let n = nums.len();
+        if n <= 2 {
+            return n as i32;
+        }
+
+        // dp_end[i][d]: length of the longest arithmetic subsequence ending at index i
+        // with common difference d, using no changed element.
+        // dp_start[i][d]: same, but starting at index i.
+        let mut dp_end: Vec<HashMap<i64, i32>> = vec![HashMap::new(); n];
+        let mut dp_start: Vec<HashMap<i64, i32>> = vec![HashMap::new(); n];
+
+        for i in 0..n {
+            for j in 0..i {
+                let d = nums[i] as i64 - nums[j] as i64;
+                let len = dp_end[j].get(&d).copied().unwrap_or(1) + 1;
+                if len > dp_end[i].get(&d).copied().unwrap_or(0) {
+                    dp_end[i].insert(d, len);
+                }
+            }
+        }
+
+        for i in (0..n).rev() {
+            for k in i + 1..n {
+                let d = nums[k] as i64 - nums[i] as i64;
+                let len = dp_start[k].get(&d).copied().unwrap_or(1) + 1;
+                if len > dp_start[i].get(&d).copied().unwrap_or(0) {
+                    dp_start[i].insert(d, len);
+                }
+            }
+        }
+
+        let mut ans = 2i32;
+        for map in &dp_end {
+            for &len in map.values() {
+                ans = ans.max(len);
+            }
+        }
+
+        // The changed element is the last (or first) element of the subsequence:
+        // set its value to extend any existing arithmetic subsequence by one.
+        for map in dp_end.iter().take(n - 1) {
+            for &len in map.values() {
+                ans = ans.max(len + 1);
+            }
+        }
+        for map in &dp_start[1..] {
+            for &len in map.values() {
+                ans = ans.max(len + 1);
+            }
+        }
+
+        // The changed element sits between nums[i] and nums[k] (some index strictly
+        // between them is used): its value must be the midpoint, so nums[k] - nums[i]
+        // has to be even and d = (nums[k] - nums[i]) / 2.
+        for i in 0..n {
+            for k in i + 2..n {
+                let diff = nums[k] as i64 - nums[i] as i64;
+                if diff % 2 == 0 {
+                    let d = diff / 2;
+                    let len = dp_end[i].get(&d).copied().unwrap_or(1)
+                        + 1
+                        + dp_start[k].get(&d).copied().unwrap_or(1);
+                    ans = ans.max(len);
+                }
+            }
+        }
+
+        ans
     }
 }
 
