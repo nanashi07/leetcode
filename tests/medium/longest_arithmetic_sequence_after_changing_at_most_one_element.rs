@@ -1,86 +1,76 @@
 // 3872. Longest Arithmetic Sequence After Changing At Most One Element
 // https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/
 
-use std::collections::HashMap;
-
 struct Solution;
 
 impl Solution {
     pub fn longest_arithmetic(nums: Vec<i32>) -> i32 {
         let n = nums.len();
-        if n <= 2 {
+        // Any block of at most 3 elements can be made arithmetic by changing one end.
+        if n <= 3 {
             return n as i32;
         }
 
-        // The common difference must be non-zero. dp_end[i][d]: length of the longest
-        // arithmetic subsequence ending at index i with common difference d != 0,
-        // using no changed element. dp_start[i][d]: same, but starting at index i.
-        let mut dp_end: Vec<HashMap<i64, i32>> = vec![HashMap::new(); n];
-        let mut dp_start: Vec<HashMap<i64, i32>> = vec![HashMap::new(); n];
+        // A contiguous block is arithmetic iff all its consecutive differences are
+        // equal. Changing one element of a block either drops one end diff (change at
+        // a block end, no constraint on it) or drops two adjacent inner diffs q and
+        // q + 1, whose sum nums[p + 1] - nums[p - 1] must equal twice the remaining
+        // common difference d (the changed value becomes their midpoint).
+        let m = n - 1;
+        let mut diffs: Vec<i64> = Vec::with_capacity(m);
+        for w in nums.windows(2) {
+            diffs.push(i64::from(w[1]) - i64::from(w[0]));
+        }
 
-        for i in 0..n {
-            for j in 0..i {
-                let d = nums[i] as i64 - nums[j] as i64;
-                if d == 0 {
-                    continue;
-                }
-                let len = dp_end[j].get(&d).copied().unwrap_or(1) + 1;
-                if len > dp_end[i].get(&d).copied().unwrap_or(0) {
-                    dp_end[i].insert(d, len);
-                }
+        // run_end[i]: length of the constant run ending at diffs[i];
+        // run_start[i]: length of the constant run starting at diffs[i].
+        let mut run_end = vec![1usize; m];
+        for i in 1..m {
+            if diffs[i] == diffs[i - 1] {
+                run_end[i] = run_end[i - 1] + 1;
+            }
+        }
+        let mut run_start = vec![1usize; m];
+        for i in (0..m - 1).rev() {
+            if diffs[i] == diffs[i + 1] {
+                run_start[i] = run_start[i + 1] + 1;
             }
         }
 
-        for i in (0..n).rev() {
-            for k in i + 1..n {
-                let d = nums[k] as i64 - nums[i] as i64;
-                if d == 0 {
-                    continue;
-                }
-                let len = dp_start[k].get(&d).copied().unwrap_or(1) + 1;
-                if len > dp_start[i].get(&d).copied().unwrap_or(0) {
-                    dp_start[i].insert(d, len);
-                }
+        let mut ans = 2usize;
+        // No change: a maximal constant-diff run plus one element.
+        // Change a block end: the run can also absorb one neighbouring diff.
+        let mut i = 0usize;
+        while i < m {
+            let len = run_start[i];
+            ans = ans.max(len + 1);
+            if i > 0 || i + len < m {
+                ans = ans.max(len + 2);
             }
+            i += len;
         }
 
-        let mut ans = 2i32;
-        for map in &dp_end {
-            for &len in map.values() {
-                ans = ans.max(len);
+        // Change an inner element: drop the adjacent diff pair (q, q + 1); every other
+        // diff in the block must equal d = (diffs[q] + diffs[q + 1]) / 2, so the block
+        // additionally spans the constant runs of value d touching the pair.
+        for q in 0..m - 1 {
+            let sum = diffs[q] + diffs[q + 1];
+            if sum % 2 != 0 {
+                continue;
             }
+            let d = sum / 2;
+            // The pair's two diffs plus the block element between them make three.
+            let mut len = 3usize;
+            if q > 0 && diffs[q - 1] == d {
+                len += run_end[q - 1];
+            }
+            if q + 2 < m && diffs[q + 2] == d {
+                len += run_start[q + 2];
+            }
+            ans = ans.max(len);
         }
 
-        // The changed element is the last (or first) element of the subsequence:
-        // set its value to extend any existing arithmetic subsequence by one.
-        for map in dp_end.iter().take(n - 1) {
-            for &len in map.values() {
-                ans = ans.max(len + 1);
-            }
-        }
-        for map in &dp_start[1..] {
-            for &len in map.values() {
-                ans = ans.max(len + 1);
-            }
-        }
-
-        // The changed element sits between nums[i] and nums[k] (some index strictly
-        // between them is used): its value must be the midpoint, so nums[k] - nums[i]
-        // has to be a non-zero even number and d = (nums[k] - nums[i]) / 2.
-        for i in 0..n {
-            for k in i + 2..n {
-                let diff = nums[k] as i64 - nums[i] as i64;
-                if diff != 0 && diff % 2 == 0 {
-                    let d = diff / 2;
-                    let len = dp_end[i].get(&d).copied().unwrap_or(1)
-                        + 1
-                        + dp_start[k].get(&d).copied().unwrap_or(1);
-                    ans = ans.max(len);
-                }
-            }
-        }
-
-        ans
+        ans as i32
     }
 }
 
@@ -107,5 +97,11 @@ mod tests {
         ]
         .to_vec();
         assert_eq!(3, Solution::longest_arithmetic(nums));
+    }
+
+    #[test]
+    fn test_longest_arithmetic_4() {
+        let nums = [1, 1, 1, 1].to_vec();
+        assert_eq!(4, Solution::longest_arithmetic(nums));
     }
 }
