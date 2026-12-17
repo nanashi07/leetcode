@@ -12,15 +12,18 @@ impl Solution {
             return n as i32;
         }
 
-        // dp_end[i][d]: length of the longest arithmetic subsequence ending at index i
-        // with common difference d, using no changed element.
-        // dp_start[i][d]: same, but starting at index i.
+        // The common difference must be non-zero. dp_end[i][d]: length of the longest
+        // arithmetic subsequence ending at index i with common difference d != 0,
+        // using no changed element. dp_start[i][d]: same, but starting at index i.
         let mut dp_end: Vec<HashMap<i64, i32>> = vec![HashMap::new(); n];
         let mut dp_start: Vec<HashMap<i64, i32>> = vec![HashMap::new(); n];
 
         for i in 0..n {
             for j in 0..i {
                 let d = nums[i] as i64 - nums[j] as i64;
+                if d == 0 {
+                    continue;
+                }
                 let len = dp_end[j].get(&d).copied().unwrap_or(1) + 1;
                 if len > dp_end[i].get(&d).copied().unwrap_or(0) {
                     dp_end[i].insert(d, len);
@@ -31,6 +34,9 @@ impl Solution {
         for i in (0..n).rev() {
             for k in i + 1..n {
                 let d = nums[k] as i64 - nums[i] as i64;
+                if d == 0 {
+                    continue;
+                }
                 let len = dp_start[k].get(&d).copied().unwrap_or(1) + 1;
                 if len > dp_start[i].get(&d).copied().unwrap_or(0) {
                     dp_start[i].insert(d, len);
@@ -60,11 +66,11 @@ impl Solution {
 
         // The changed element sits between nums[i] and nums[k] (some index strictly
         // between them is used): its value must be the midpoint, so nums[k] - nums[i]
-        // has to be even and d = (nums[k] - nums[i]) / 2.
+        // has to be a non-zero even number and d = (nums[k] - nums[i]) / 2.
         for i in 0..n {
             for k in i + 2..n {
                 let diff = nums[k] as i64 - nums[i] as i64;
-                if diff % 2 == 0 {
+                if diff != 0 && diff % 2 == 0 {
                     let d = diff / 2;
                     let len = dp_end[i].get(&d).copied().unwrap_or(1)
                         + 1
@@ -91,6 +97,15 @@ mod tests {
     #[test]
     fn test_longest_arithmetic_2() {
         let nums = [1, 2, 6, 7].to_vec();
+        assert_eq!(3, Solution::longest_arithmetic(nums));
+    }
+
+    #[test]
+    fn test_longest_arithmetic_3() {
+        let nums = [
+            15933, 15933, 51384, 58272, 48704, 99172, 24967, 59700, 15933, 15933,
+        ]
+        .to_vec();
         assert_eq!(3, Solution::longest_arithmetic(nums));
     }
 }
