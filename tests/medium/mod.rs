@@ -564,6 +564,8 @@ mod minimum_operations_to_sort_a_string;
 mod sum_of_gcd_of_formed_pairs;
 // 3871. Count Commas in Range II
 mod count_commas_in_range_ii;
+// 3872. Longest Arithmetic Sequence After Changing At Most One Element
+mod longest_arithmetic_sequence_after_changing_at_most_one_element;
 // 3876. Construct Uniform Parity Array II
 mod construct_uniform_parity_array_ii;
 // 3882. Minimum XOR Path in a Grid
