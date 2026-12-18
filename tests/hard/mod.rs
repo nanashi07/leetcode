@@ -190,6 +190,8 @@ mod lexicographically_smallest_generated_string;
 mod maximize_subarrays_after_removing_one_conflicting_pair;
 // 3495. Minimum Operations to Make Array Elements Zero
 mod minimum_operations_to_make_array_elements_zero;
+// 3500. Minimum Cost to Divide Array Into Subarrays
+mod minimum_cost_to_divide_array_into_subarrays;
 // 3501. Maximize Active Section with Trade II
 mod maximize_active_section_with_trade_ii;
 // 3505. Minimum Operations to Make Elements Within K Subarrays Equal
