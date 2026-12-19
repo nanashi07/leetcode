@@ -134,6 +134,8 @@ mod count_square_sum_triples;
 mod maximum_number_of_words_you_can_type;
 // 1957. Delete Characters to Make Fancy String
 mod delete_characters_to_make_fancy_string;
+// 1961. Check If String Is a Prefix of Array
+mod check_if_string_is_a_prefix_of_array;
 // 1967. Number of Strings That Appear as Substrings in Word
 mod number_of_strings_that_appear_as_substrings_in_word;
 // 1979. Find Greatest Common Divisor of Array
