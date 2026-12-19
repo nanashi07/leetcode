@@ -5,7 +5,19 @@ struct Solution;
 
 impl Solution {
     pub fn is_prefix_string(s: String, words: Vec<String>) -> bool {
-        todo!()
+        let sb = s.as_bytes();
+        let mut i = 0;
+        for w in &words {
+            if i == sb.len() {
+                return true;
+            }
+            let wb = w.as_bytes();
+            if i + wb.len() > sb.len() || !sb[i..i + wb.len()].eq(wb) {
+                return false;
+            }
+            i += wb.len();
+        }
+        i == sb.len()
     }
 }
 
@@ -26,6 +38,6 @@ mod tests {
     fn test_is_prefix_string_2() {
         let s = "iloveleetcode".to_string();
         let words = to_string_vec(["apples", "i", "love", "leetcode"]);
-        assert!(!olution::is_prefix_string(s, words));
+        assert!(!Solution::is_prefix_string(s, words));
     }
 }
