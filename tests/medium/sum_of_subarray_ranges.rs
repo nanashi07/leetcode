@@ -5,7 +5,64 @@ struct Solution;
 
 impl Solution {
     pub fn sub_array_ranges(nums: Vec<i32>) -> i64 {
-        todo!()
+        Self::extrema_sum(&nums, true) - Self::extrema_sum(&nums, false)
+    }
+
+    /// Sum of subarray maximums (`is_max`) or minimums over all subarrays.
+    ///
+    /// Each index contributes `nums[i] * left * right`, where `left`/`right`
+    /// are the distances to the previous/next element that would take over
+    /// as the extremum. One side uses a strict comparison and the other a
+    /// non-strict one so equal values are counted exactly once.
+    fn extrema_sum(nums: &[i32], is_max: bool) -> i64 {
+        let n = nums.len();
+        if n == 0 {
+            return 0;
+        }
+
+        let mut left = Vec::with_capacity(n);
+        let mut stack: Vec<usize> = Vec::with_capacity(n);
+        for i in 0..n {
+            while let Some(&top) = stack.last() {
+                let should_pop = if is_max {
+                    nums[top] <= nums[i]
+                } else {
+                    nums[top] >= nums[i]
+                };
+                if !should_pop {
+                    break;
+                }
+                stack.pop();
+            }
+            left.push(match stack.last() {
+                Some(&prev) => i - prev,
+                None => i + 1,
+            });
+            stack.push(i);
+        }
+
+        let mut total = 0_i64;
+        stack.clear();
+        for i in (0..n).rev() {
+            while let Some(&top) = stack.last() {
+                let should_pop = if is_max {
+                    nums[top] < nums[i]
+                } else {
+                    nums[top] > nums[i]
+                };
+                if !should_pop {
+                    break;
+                }
+                stack.pop();
+            }
+            let right = match stack.last() {
+                Some(&next) => next - i,
+                None => n - i,
+            };
+            total += i64::from(nums[i]) * left[i] as i64 * right as i64;
+            stack.push(i);
+        }
+        total
     }
 }
 
