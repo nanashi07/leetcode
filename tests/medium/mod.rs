@@ -282,6 +282,8 @@ mod minimum_number_of_food_buckets_to_feed_the_hamsters;
 mod removing_minimum_and_maximum_from_array;
 // 2095. Delete the Middle Node of a Linked List
 mod delete_the_middle_node_of_a_linked_list;
+// 2104. Sum of Subarray Ranges
+mod sum_of_subarray_ranges;
 // 2110. Number of Smooth Descent Periods of a Stock
 mod number_of_smooth_descent_periods_of_a_stock;
 // 2125. Number of Laser Beams in a Bank
