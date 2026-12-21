@@ -501,6 +501,7 @@ This repository contains LeetCode problem solutions implemented in Rust.
 - [1912. Design Movie Rental System](https://leetcode.com/problems/design-movie-rental-system/)
 - [1948. Delete Duplicate Folders in System](https://leetcode.com/problems/delete-duplicate-folders-in-system/)
 - [1970. Last Day Where You Can Still Cross](https://leetcode.com/problems/last-day-where-you-can-still-cross/)
+- [2060. Check if an Original String Exists Given Two Encoded Strings](https://leetcode.com/problems/check-if-an-original-string-exists-given-two-encoded-strings/)
 - [2076. Process Restricted Friend Requests](https://leetcode.com/problems/process-restricted-friend-requests/)
 - [2088. Count Fertile Pyramids in a Land](https://leetcode.com/problems/count-fertile-pyramids-in-a-land/)
 - [2092. Find All People With Secret](https://leetcode.com/problems/find-all-people-with-secret/)
