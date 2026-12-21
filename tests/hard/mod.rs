@@ -86,6 +86,8 @@ mod design_movie_rental_system;
 mod delete_duplicate_folders_in_system;
 // 1970. Last Day Where You Can Still Cross
 mod last_day_where_you_can_still_cross;
+// 2060. Check if an Original String Exists Given Two Encoded Strings
+mod check_if_an_original_string_exists_given_two_encoded_strings;
 // 2076. Process Restricted Friend Requests
 mod process_restricted_friend_requests;
 // 2088. Count Fertile Pyramids in a Land
