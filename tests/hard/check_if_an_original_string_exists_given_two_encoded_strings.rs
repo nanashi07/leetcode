@@ -31,6 +31,6 @@ mod tests {
     fn test_possibly_equals_3() {
         let s1 = "a5b".to_string();
         let s2 = "c5b".to_string();
-        assert!(Solution::possibly_equals(s1, s2));
+        assert!(!Solution::possibly_equals(s1, s2));
     }
 }
