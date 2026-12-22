@@ -264,6 +264,8 @@ mod find_closest_person;
 mod maximum_product_of_two_digits;
 // 3541. Find Most Frequent Vowel and Consonant
 mod find_most_frequent_vowel_and_consonant;
+// 3545. Minimum Deletions for At Most K Distinct Characters
+mod minimum_deletions_for_at_most_k_distinct_characters;
 // 3550. Smallest Index With Digit Sum Equal to Index
 mod smallest_index_with_digit_sum_equal_to_index;
 // 3606. Coupon Code Validator
