@@ -108,6 +108,8 @@ mod minimum_difference_in_sums_after_removal_of_elements;
 mod replace_non_coprime_numbers_in_array;
 // 2213. Longest Substring of One Repeating Character
 mod longest_substring_of_one_repeating_character;
+// 2262. Total Appeal of A String
+mod total_appeal_of_a_string;
 // 2267. Check if There Is a Valid Parentheses String Path
 mod check_if_there_is_a_valid_parentheses_string_path;
 // 2301. Match Substring After Replacement
