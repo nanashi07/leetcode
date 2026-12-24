@@ -5,7 +5,21 @@ struct Solution;
 
 impl Solution {
     pub fn bulb_switch(n: i32) -> i32 {
-        todo!()
+        if n <= 0 {
+            return 0;
+        }
+        // A bulb ends on iff it is toggled an odd number of times, i.e. iff
+        // it has an odd number of divisors, i.e. iff its index is a perfect
+        // square. So the count is floor(sqrt(n)).
+        let n = n as i64;
+        let mut ans = (n as f64).sqrt() as i64;
+        while (ans + 1) * (ans + 1) <= n {
+            ans += 1;
+        }
+        while ans * ans > n {
+            ans -= 1;
+        }
+        ans as i32
     }
 }
 
