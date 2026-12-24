@@ -50,6 +50,8 @@ mod find_minimum_in_rotated_sorted_array;
 mod compare_version_numbers;
 // 166. Fraction to Recurring Decimal
 mod fraction_to_recurring_decimal;
+// 319. Bulb Switcher
+mod bulb_switcher;
 // 396. Rotate Function
 mod rotate_function;
 // 417. Pacific Atlantic Water Flow
