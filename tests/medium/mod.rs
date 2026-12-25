@@ -68,6 +68,8 @@ mod predict_the_winner;
 mod diagonal_traverse;
 // 611. Valid Triangle Number
 mod valid_triangle_number;
+// 672. Bulb Switcher II
+mod bulb_switcher_ii;
 // 678. Valid Parenthesis String
 mod valid_parenthesis_string;
 // 712. Minimum ASCII Delete Sum for Two Strings
