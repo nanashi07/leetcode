@@ -294,6 +294,8 @@ mod concatenate_non_zero_digits_and_multiply_by_sum_i;
 mod mirror_distance_of_an_integer;
 // 3838. Weighted Word Mapping
 mod weighted_word_mapping;
+// 3842. Toggle Light Bulbs
+mod toggle_light_bulbs;
 // 3870. Count Commas in Range
 mod count_commas_in_range;
 // 3875. Construct Uniform Parity Array I
