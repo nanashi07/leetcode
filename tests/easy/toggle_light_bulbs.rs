@@ -5,7 +5,18 @@ struct Solution;
 
 impl Solution {
     pub fn toggle_light_bulbs(bulbs: Vec<i32>) -> Vec<i32> {
-        todo!()
+        let mut is_on = [false; 101];
+
+        for bulb in bulbs {
+            let index = bulb as usize;
+            is_on[index] = !is_on[index];
+        }
+
+        is_on
+            .into_iter()
+            .enumerate()
+            .filter_map(|(index, on)| on.then_some(index as i32))
+            .collect()
     }
 }
 
