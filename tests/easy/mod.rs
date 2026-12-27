@@ -302,6 +302,8 @@ mod count_commas_in_range;
 mod construct_uniform_parity_array_i;
 // 3884. First Matching Character From Both Ends
 mod first_matching_character_from_both_ends;
+// 3894. Traffic Signal Color
+mod traffic_signal_color;
 // 3903. Smallest Stable Index I
 mod smallest_stable_index_i;
 // 3963. Create Grid With Exactly One Path
