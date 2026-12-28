@@ -584,6 +584,8 @@ mod minimum_operations_to_sort_a_permutation;
 mod maximum_number_of_items_from_sale_i;
 // 3947. Maximum Number of Items From Sale II
 mod maximum_number_of_items_from_sale_ii;
+// 3964. Minimum Lights to Illuminate a Road
+mod minimum_lights_to_illuminate_a_road;
 // 3970. Shortest Path With At Most K Consecutive Identical Characters
 mod shortest_path_with_at_most_k_consecutive_identical_characters;
 // 3983. Subsequence After One Replacement
