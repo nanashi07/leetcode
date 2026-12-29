@@ -206,6 +206,8 @@ mod minimum_pair_removal_to_sort_array_ii;
 mod smallest_palindromic_rearrangement_ii;
 // 3525. Find X Value of Array II
 mod find_x_value_of_array_ii;
+// 3530. Maximum Profit from Valid Topological Order in DAG
+mod maximum_profit_from_valid_topological_order_in_dag;
 // 3534. Path Existence Queries in a Graph II
 mod path_existence_queries_in_a_graph_ii;
 // 3539. Find Sum of Array Product of Magical Sequences
