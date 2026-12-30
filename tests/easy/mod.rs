@@ -144,6 +144,8 @@ mod find_greatest_common_divisor_of_array;
 mod minimum_difference_between_highest_and_lowest_of_k_scores;
 // 2011. Final Value of Variable After Performing Operations
 mod final_value_of_variable_after_performing_operations;
+// 2053. Kth Distinct String in an Array
+mod kth_distinct_string_in_an_array;
 // 2078. Two Furthest Houses With Different Colors
 mod two_furthest_houses_with_different_colors;
 // 2089. Find Target Indices After Sorting Array
