@@ -1,11 +1,22 @@
 // 2053. Kth Distinct String in an Array
 // https://leetcode.com/problems/kth-distinct-string-in-an-array/
 
+use std::collections::HashMap;
+
 struct Solution;
 
 impl Solution {
     pub fn kth_distinct(arr: Vec<String>, k: i32) -> String {
-        todo!()
+        let mut counts: HashMap<&str, usize> = HashMap::with_capacity(arr.len());
+        for s in &arr {
+            *counts.entry(s.as_str()).or_insert(0) += 1;
+        }
+
+        arr.iter()
+            .filter(|s| counts[s.as_str()] == 1)
+            .nth((k - 1) as usize)
+            .cloned()
+            .unwrap_or_default()
     }
 }
 
