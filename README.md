@@ -22,6 +22,7 @@ This repository contains LeetCode problem solutions implemented in Rust.
 - [118. Pascal's Triangle](https://leetcode.com/problems/pascals-triangle/)
 - [190. Reverse Bits](https://leetcode.com/problems/reverse-bits/)
 - [231. Power of Two](https://leetcode.com/problems/power-of-two/)
+- [278. First Bad Version](https://leetcode.com/problems/first-bad-version/)
 - [326. Power of Three](https://leetcode.com/problems/power-of-three/)
 - [342. Power of Four](https://leetcode.com/problems/power-of-four/)
 - [401. Binary Watch](https://leetcode.com/problems/binary-watch/)
