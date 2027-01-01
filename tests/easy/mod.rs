@@ -30,6 +30,8 @@ mod pascals_triangle;
 mod reverse_bits;
 // 231. Power of Two
 mod power_of_two;
+// 278. First Bad Version
+mod first_bad_version;
 // 326. Power of Three
 mod power_of_three;
 // 342. Power of Four
