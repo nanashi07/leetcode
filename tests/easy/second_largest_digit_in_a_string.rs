@@ -5,7 +5,24 @@ struct Solution;
 
 impl Solution {
     pub fn second_highest(s: String) -> i32 {
-        todo!()
+        let mut largest = -1;
+        let mut second_largest = -1;
+
+        for byte in s.bytes() {
+            if !byte.is_ascii_digit() {
+                continue;
+            }
+
+            let digit = i32::from(byte - b'0');
+            if digit > largest {
+                second_largest = largest;
+                largest = digit;
+            } else if digit < largest && digit > second_largest {
+                second_largest = digit;
+            }
+        }
+
+        second_largest
     }
 }
 
