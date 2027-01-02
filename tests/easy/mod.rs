@@ -126,6 +126,8 @@ mod minimum_changes_to_make_alternating_binary_string;
 mod check_if_binary_string_has_at_most_one_segment_of_ones;
 // 1791. Find Center of Star Graph
 mod find_center_of_star_graph;
+// 1796. Second Largest Digit in a String
+mod second_largest_digit_in_a_string;
 // 1844. Replace All Digits with Characters
 mod replace_all_digits_with_characters;
 // 1848. Minimum Distance to the Target Element

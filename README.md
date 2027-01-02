@@ -70,6 +70,7 @@ This repository contains LeetCode problem solutions implemented in Rust.
 - [1758. Minimum Changes To Make Alternating Binary String](https://leetcode.com/problems/minimum-changes-to-make-alternating-binary-string/)
 - [1784. Check if Binary String Has at Most One Segment of Ones](https://leetcode.com/problems/check-if-binary-string-has-at-most-one-segment-of-ones/)
 - [1791. Find Center of Star Graph](https://leetcode.com/problems/find-center-of-star-graph/)
+- [1796. Second Largest Digit in a String](https://leetcode.com/problems/second-largest-digit-in-a-string/)
 - [1844. Replace All Digits with Characters](https://leetcode.com/problems/replace-all-digits-with-characters/)
 - [1848. Minimum Distance to the Target Element](https://leetcode.com/problems/minimum-distance-to-the-target-element/)
 - [1886. Determine Whether Matrix Can Be Obtained By Rotation](https://leetcode.com/problems/determine-whether-matrix-can-be-obtained-by-rotation/)
